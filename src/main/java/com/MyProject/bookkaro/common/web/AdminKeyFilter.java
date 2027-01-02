@@ -27,7 +27,7 @@ public class AdminKeyFilter  extends OncePerRequestFilter {
              filterChain.doFilter(request, response);
              return;
              }
-         String headerAdminKey = request.getHeader("X-Admin-Key");
+         String headerAdminKey = request.getHeader("access-token");
          if(adminKey.equals(headerAdminKey)) {
                 filterChain.doFilter(request, response);
             } else {

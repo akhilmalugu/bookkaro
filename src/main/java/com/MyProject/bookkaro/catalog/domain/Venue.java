@@ -65,7 +65,7 @@ public class Venue extends BaseEntity {
         this.address = address;
     }
 
-    protected void updateDetails(String name, String city, String address) {
+    public void updateDetails(String name, String city, String address) {
         this.name = name;
         this.city = city;
         this.address = address;

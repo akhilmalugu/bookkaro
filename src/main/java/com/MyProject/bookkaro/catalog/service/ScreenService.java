@@ -22,12 +22,14 @@ public class ScreenService {
     private final VenueRepository venueRepository;
     private final SeatRepository seatRepository;
     private SeatService seatService;
+    private  final VenueService venueService;
 
-    public ScreenService(ScreenRepository screenRepository, VenueRepository venueRepository, SeatRepository seatRepository, SeatService seatService) {
+    public ScreenService(ScreenRepository screenRepository, VenueRepository venueRepository, SeatRepository seatRepository, SeatService seatService, VenueService venueService) {
         this.screenRepository = screenRepository;
         this.venueRepository = venueRepository;
         this.seatRepository = seatRepository;
         this.seatService = seatService;
+        this.venueService = venueService;
     }
 
     @Transactional
@@ -52,5 +54,23 @@ public class ScreenService {
         
 
         return screen;
+    }
+
+    @Transactional(readOnly = true)
+    public List<Screen> findByVenue(Long venueId) {
+        venueService.getById(venueId); //404 if the venue itself is missing
+        return screenRepository.findByVenueId(venueId);
+    }
+
+    @Transactional(readOnly = true)
+    public Screen getById(Long id) {
+        return screenRepository.findById(id).orElseThrow(() ->
+                new ResponseStatusException(HttpStatus.NOT_FOUND,
+                        "screen %d not found".formatted(id)));
+    }
+
+    @Transactional(readOnly = true)
+    public List<Seat> seatsOfScreen(Long screenId) {
+        return seatRepository.findByScreenIdOrderByRowLabelAscSeatNumberAsc(screenId);
     }
 }

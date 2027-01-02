@@ -1,7 +1,6 @@
 package com.MyProject.bookkaro.catalog.api.dto;
 
 import com.MyProject.bookkaro.catalog.domain.Seat;
-import com.MyProject.bookkaro.catalog.domain.SeatCategory;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Positive;
 import jakarta.validation.constraints.Size;

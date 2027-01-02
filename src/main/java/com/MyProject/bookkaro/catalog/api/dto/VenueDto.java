@@ -11,7 +11,7 @@ public class VenueDto {
 
     public record VenueResponse(long id, String name, String city, String address) {
 
-        public static VenueResponse fromEntity(com.MyProject.bookkaro.catalog.domain.Venue venue) {
+        public static VenueResponse from(com.MyProject.bookkaro.catalog.domain.Venue venue) {
             return new VenueResponse(venue.getId(), venue.getName(), venue.getCity(), venue.getAddress());
         }
     }

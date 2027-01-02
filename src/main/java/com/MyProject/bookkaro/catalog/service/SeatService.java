@@ -1,17 +1,12 @@
 package com.MyProject.bookkaro.catalog.service;
 
-import com.MyProject.bookkaro.catalog.api.dto.ScreenDto;
-import com.MyProject.bookkaro.catalog.api.dto.SeatDto;
 import com.MyProject.bookkaro.catalog.domain.Screen;
 import com.MyProject.bookkaro.catalog.domain.Seat;
-import com.MyProject.bookkaro.catalog.domain.SeatCategory;
 import com.MyProject.bookkaro.catalog.repository.ScreenRepository;
 import com.MyProject.bookkaro.catalog.repository.SeatRepository;
-import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
-import org.springframework.web.server.ResponseStatusException;
 
 import java.util.ArrayList;
 import java.util.List;

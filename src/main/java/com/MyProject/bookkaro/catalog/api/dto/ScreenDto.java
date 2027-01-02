@@ -1,6 +1,7 @@
 package com.MyProject.bookkaro.catalog.api.dto;
 
 import com.MyProject.bookkaro.catalog.domain.Screen;
+import com.MyProject.bookkaro.catalog.domain.Seat;
 import jakarta.validation.constraints.*;
 
 public final class ScreenDto {
@@ -20,7 +21,7 @@ public final class ScreenDto {
 
     public record ScreenResponse(long id, long venueId, String name, int seatsPerRow, int rowCount) {
 
-        public static ScreenResponse fromEntity(Screen screen) {
+        public static ScreenResponse from(Screen screen) {
             return new ScreenResponse(
                     screen.getId(),
                     screen.getVenue().getId(),
@@ -28,6 +29,12 @@ public final class ScreenDto {
                     screen.getSeatsPerRow(),
                     screen.getRowCount() * screen.getSeatsPerRow()
             );
+        }
+    }
+
+    public record SeatResponse(Long id, String rowLabel, int seatNumber, String label) {
+        public static SeatResponse from(Seat s) {
+            return new SeatResponse(s.getId(), s.getRowLabel(), s.getSeatNumber(), s.label());
         }
     }
 }
